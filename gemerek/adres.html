@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemerek köy oyunu</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f7680;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center}a{color:#ffe08a}</style>
+</head>
+<body>
+<p id="d">Oyun açılıyor…</p>
+<script>
+// Oyunun kendisi GitHub'daki tek kopyadan gelir; orası güncellenince burası da güncel olur.
+(async()=>{
+  const A='https://yusufozdemir3.github.io/gemerek/';
+  for(let i=0;i<4;i++){
+    try{
+      const r=await fetch(A+'index.html?'+Date.now(),{cache:'no-store'}),t=await r.text();
+      if(!r.ok||!t.includes('Gemerek köy oyunu'))throw 0;
+      document.open();document.write(t);document.close();return;
+    }catch{await new Promise(f=>setTimeout(f,800*(i+1)))}
+  }
+  document.getElementById('d').innerHTML='Oyun açılamadı. İnternetini kontrol edip sayfayı yenile ya da <a href="'+A+location.hash+'">buradan gir</a>.';
+})();
+</script>
+</body>
+</html>
