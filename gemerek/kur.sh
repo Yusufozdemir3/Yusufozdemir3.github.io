@@ -1,7 +1,7 @@
 #!/bin/bash
-# Gemerek köy oyununa ADI.web.app adresi açar. Firebase Cloud Shell içinde çalıştırılır.
+# Monogemerek oyununa ADI.web.app adresi açar. Firebase Cloud Shell içinde çalıştırılır.
 # Kullanım: bash <(curl -sL https://yusufozdemir3.github.io/gemerek/kur.sh) ADI [PROJE]
-AD="${1:-gemerekoyunu}"; PROJE="${2:-gemerek-6c1fb}"
+AD="${1:-monogemerek}"; PROJE="${2:-gemerek-6c1fb}"
 KAYNAK="${KAYNAK:-https://yusufozdemir3.github.io/gemerek}"
 if ! [[ "$AD" =~ ^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$ ]]; then
   echo "HATA: Ad yalnız küçük harf (Türkçe harf yok), rakam ve tire içerebilir, en çok 30 karakter."; exit 1
